@@ -1,0 +1,28 @@
+{
+  "name": "@bozheng-li/gemini-tool-call-compat",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "DSH-scoped CASA Native Gemini complete-response transport with fail-closed tool-call validation.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "native-transport.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "test/*.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

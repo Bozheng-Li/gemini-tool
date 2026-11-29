@@ -1,0 +1,4 @@
+- insert:
+    - id: gemini-tool-call-compat
+      name: '@bozheng-li/gemini-tool-call-compat'
+      config: {}

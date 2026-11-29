@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gemini tool-call compatibility",
+    "description": "DSH Host compatibility: scoped CASA Native Gemini requests use a complete synchronous response instead of ambiguous name/argument SSE fragments without call IDs. This route waits for the full response; it does not stream tokens. Tool arguments, usage and signatures are retained. Cancellation propagates; 240s timeout and 32 MiB response limit. Other origins and protocols pass through. Malformed calls, missing finish and invalid replay mappings fail closed. No prompt or credential logging."
+  }
+}
