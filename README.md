@@ -8,16 +8,6 @@
 
 完整响应校验后作为单个 SSE 事件交回现有 SDK，保留调用名称、参数、finish reason、usage 和 thought signatures。不伪装逐 token 输出；此路由需要等待整包生成。超时为 240 秒（低于默认 DSH 300 秒 idle watchdog），响应限 32 MiB。HTTP 错误透传，HTTP 200 错误体、非法 JSON、不完整响应和无名函数均拒绝。
 
-## DSH block 安全保护
-
-- 重复源 index 的完整独立 block 分配新输出索引。
-- 未被传输修复覆盖的无名 block，仅当非空 ID 与前一个命名调用完全一致时合并；不猜测不同 ID 的调用归属。
-- 工具流缺少终止 finish、block 不完整、参数非对象、回放签名映射缺项或有歧义时 fail closed。
-- 其他供应商请求、CASA 的 Chat/Responses 请求不改传输方式。Gemini block 安全保护按 provider/model 中的 Google/Gemini 名称匹配。
-- 已存在于 append-only 历史中的坏调用不会被改写；历史检查拒绝时需新会话。
-
-设计参考 [MagPie CASA Gemini 兼容项目](https://github.com/alanbulan/magpie-casa-gemini-compat) 的同步整包策略；这里是 DSH Host bundle，不依赖 MagPie MCP，不加入缓存估算或更换模型。
-
 ## 验证
 
 离线测试：`node --test test/normalizer.test.mjs test/native-transport.test.mjs test/integration-production.mjs`。桌面 ASAR 生产集成需要使用 DSH 随附 Electron Node，设置 `ELECTRON_RUN_AS_NODE=1`；Windows GUI-subsystem 运行时须用 Start-Process -Wait 并重定向输出，不能只用 `&` 就宣称通过。
